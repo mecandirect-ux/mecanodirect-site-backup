@@ -246,7 +246,11 @@
         </div>
 
         <div class="form-wrap">
-          <form id="quoteForm">
+          <form id="quoteForm" action="https://formsubmit.co/mecandirect@gmail.com" method="POST">
+            <input type="hidden" name="_subject" value="Nouvelle demande de soumission — Mécano Direct">
+            <input type="hidden" name="_template" value="table">
+            <input type="hidden" name="_url" value="https://mecanodirect-ux.github.io/">
+            <input type="text" name="_honey" style="display:none">
             <div class="field">
               <label for="name">Nom</label>
               <input id="name" name="name" required placeholder="Votre nom">
@@ -254,6 +258,10 @@
             <div class="field">
               <label for="phone">Téléphone / texto</label>
               <input id="phone" name="phone" required placeholder="514 000-0000">
+            </div>
+            <div class="field">
+              <label for="email">Courriel (facultatif)</label>
+              <input id="email" name="email" type="email" placeholder="votre@email.com">
             </div>
             <div class="field">
               <label for="postal">Code postal</label>
@@ -290,7 +298,7 @@
             <div class="submit">
               <button class="btn btn-primary" type="submit">Préparer ma demande</button>
             </div>
-            <p class="notice full">Ce formulaire prépare actuellement un message. Pour recevoir automatiquement les formulaires, il faudra connecter une adresse courriel ou un service de formulaires lors de la mise en ligne.</p>
+            <p class="notice full">En envoyant ce formulaire, votre demande sera transmise à Mécano Direct. Lors du tout premier essai, le propriétaire du site devra confirmer l'adresse de réception par courriel.</p>
           </form>
         </div>
       </div>
@@ -309,26 +317,6 @@
 
   <script>
     document.getElementById('yearNow').textContent = new Date().getFullYear();
-
-    document.getElementById('quoteForm').addEventListener('submit', function(e){
-      e.preventDefault();
-      const f = new FormData(this);
-      const lines = [
-        'DEMANDE DE SOUMISSION — MÉCANO DIRECT',
-        '',
-        'Nom : ' + (f.get('name') || ''),
-        'Téléphone : ' + (f.get('phone') || ''),
-        'Code postal : ' + (f.get('postal') || ''),
-        'Véhicule : ' + [f.get('year'), f.get('make'), f.get('model')].filter(Boolean).join(' '),
-        'Service : ' + (f.get('service') || ''),
-        '',
-        'Détails :',
-        f.get('details') || ''
-      ];
-      const text = lines.join('\n');
-      navigator.clipboard?.writeText(text);
-      alert("Votre demande est prête et a été copiée dans le presse-papiers. Vous pourrez la coller dans un texto ou Messenger. Pour la version finale du site, on peut connecter ce formulaire directement à votre courriel.");
-    });
   </script>
 </body>
 </html>
