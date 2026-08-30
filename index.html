@@ -1,0 +1,334 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Mécano Direct — mécanique automobile à domicile. Freins, entretien, batterie, diagnostic et petites réparations. Votre garage vient à vous." />
+  <title>Mécano Direct | Votre garage vient à vous</title>
+  <style>
+    :root{
+      --bg:#090909;
+      --panel:#121212;
+      --panel2:#191919;
+      --text:#f4f4f4;
+      --muted:#b7b7b7;
+      --orange:#ff6a00;
+      --orange2:#ff8a2a;
+      --line:#2a2a2a;
+      --shadow:0 18px 45px rgba(0,0,0,.35);
+      --radius:22px;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;
+      font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;
+      background:var(--bg);
+      color:var(--text);
+      line-height:1.55;
+    }
+    a{color:inherit;text-decoration:none}
+    img{max-width:100%;display:block}
+    .container{width:min(1120px,92vw);margin:0 auto}
+    .topbar{
+      position:sticky;top:0;z-index:20;
+      backdrop-filter:blur(14px);
+      background:rgba(9,9,9,.82);
+      border-bottom:1px solid rgba(255,255,255,.06);
+    }
+    .nav{
+      min-height:76px;display:flex;align-items:center;justify-content:space-between;gap:20px;
+    }
+    .brand{display:flex;align-items:center;gap:12px;font-weight:900;letter-spacing:.5px}
+    .brand img{width:52px;height:52px;border-radius:50%}
+    .brand span strong{color:var(--orange)}
+    .navlinks{display:flex;gap:22px;align-items:center;color:#ddd;font-size:14px}
+    .btn{
+      display:inline-flex;align-items:center;justify-content:center;gap:10px;
+      padding:14px 20px;border-radius:999px;font-weight:800;border:1px solid transparent;
+      cursor:pointer;transition:.2s ease;font-size:15px;
+    }
+    .btn-primary{background:var(--orange);color:#111}
+    .btn-primary:hover{transform:translateY(-1px);background:var(--orange2)}
+    .btn-secondary{border-color:#3b3b3b;background:#151515;color:#fff}
+    .hero{
+      position:relative;min-height:680px;display:flex;align-items:center;
+      background:
+        linear-gradient(90deg, rgba(0,0,0,.92) 0%, rgba(0,0,0,.74) 40%, rgba(0,0,0,.28) 75%, rgba(0,0,0,.2) 100%),
+        url('cover.png') center/cover no-repeat;
+      border-bottom:1px solid var(--line);
+    }
+    .hero-content{padding:78px 0 90px;max-width:720px}
+    .eyebrow{
+      display:inline-block;background:rgba(255,106,0,.12);border:1px solid rgba(255,106,0,.35);
+      color:#ff9b54;padding:7px 12px;border-radius:999px;font-weight:800;font-size:13px;letter-spacing:.4px;
+    }
+    h1{font-size:clamp(44px,7vw,82px);line-height:.98;margin:22px 0 18px;letter-spacing:-2px}
+    h1 span{color:var(--orange)}
+    .lead{font-size:clamp(18px,2.3vw,24px);max-width:680px;color:#e6e6e6;margin-bottom:28px}
+    .hero-actions{display:flex;flex-wrap:wrap;gap:12px}
+    .trust-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px;color:#d3d3d3;font-size:14px}
+    .trust-chip{padding:8px 12px;border-radius:999px;background:rgba(20,20,20,.72);border:1px solid rgba(255,255,255,.08)}
+    section{padding:88px 0}
+    .section-kicker{color:var(--orange);font-weight:900;text-transform:uppercase;letter-spacing:1.4px;font-size:13px}
+    .section-title{font-size:clamp(32px,4.5vw,54px);line-height:1.05;margin:8px 0 14px}
+    .section-intro{color:var(--muted);max-width:760px;font-size:18px}
+    .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:34px}
+    .card{
+      background:linear-gradient(180deg,#171717,#111);
+      border:1px solid var(--line);border-radius:var(--radius);
+      padding:26px;box-shadow:var(--shadow)
+    }
+    .icon{
+      width:48px;height:48px;border-radius:14px;background:rgba(255,106,0,.13);
+      display:grid;place-items:center;color:var(--orange);font-size:24px;margin-bottom:16px
+    }
+    .card h3{margin:0 0 8px;font-size:21px}
+    .card p{margin:0;color:var(--muted)}
+    .how{background:#0d0d0d;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+    .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:34px}
+    .step{position:relative;padding:28px 22px;background:#131313;border:1px solid var(--line);border-radius:20px}
+    .step-num{font-size:42px;font-weight:950;color:var(--orange);line-height:1;margin-bottom:12px}
+    .step p{color:var(--muted);margin-bottom:0}
+    .split{display:grid;grid-template-columns:1fr 1fr;gap:34px;align-items:start}
+    .quote-box{
+      background:linear-gradient(135deg,#161616,#0f0f0f);
+      border:1px solid var(--line);border-radius:28px;padding:34px;box-shadow:var(--shadow)
+    }
+    .quote-box strong{display:block;font-size:30px;line-height:1.15;margin-bottom:12px}
+    .quote-box strong span{color:var(--orange)}
+    .areas{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+    .area{padding:10px 14px;border:1px solid #333;border-radius:999px;background:#151515;color:#ddd}
+    .form-wrap{
+      background:linear-gradient(180deg,#131313,#0c0c0c);
+      border:1px solid var(--line);border-radius:28px;padding:30px;box-shadow:var(--shadow)
+    }
+    form{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+    .field{display:flex;flex-direction:column;gap:7px}
+    .field.full{grid-column:1/-1}
+    label{font-size:13px;color:#d2d2d2;font-weight:700}
+    input,select,textarea{
+      width:100%;background:#0d0d0d;color:#fff;border:1px solid #303030;border-radius:14px;
+      padding:14px 15px;font:inherit;outline:none
+    }
+    input:focus,select:focus,textarea:focus{border-color:var(--orange)}
+    textarea{min-height:130px;resize:vertical}
+    .notice{font-size:13px;color:#9f9f9f}
+    .submit{grid-column:1/-1}
+    .mini-banner{
+      margin-top:20px;padding:18px;border-radius:18px;background:rgba(255,106,0,.08);
+      border:1px solid rgba(255,106,0,.25);color:#ffd0ae
+    }
+    footer{padding:36px 0;border-top:1px solid var(--line);color:#9d9d9d}
+    .footer-row{display:flex;justify-content:space-between;gap:20px;align-items:center}
+    .small{font-size:13px}
+    @media (max-width:900px){
+      .navlinks a:not(.btn){display:none}
+      .grid,.steps{grid-template-columns:repeat(2,1fr)}
+      .split{grid-template-columns:1fr}
+      .hero{min-height:600px;background-position:64% center}
+    }
+    @media (max-width:620px){
+      .brand span{font-size:14px}
+      .brand img{width:44px;height:44px}
+      .hero{min-height:auto;background-position:67% center}
+      .hero-content{padding:68px 0 72px}
+      .grid,.steps,form{grid-template-columns:1fr}
+      .field.full,.submit{grid-column:auto}
+      section{padding:64px 0}
+      .footer-row{flex-direction:column;align-items:flex-start}
+      .btn{width:100%}
+      .nav .btn{width:auto;padding:11px 14px}
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container nav">
+      <a class="brand" href="#accueil">
+        <img src="logo.png" alt="Logo Mécano Direct">
+        <span>MÉCANO <strong>DIRECT</strong></span>
+      </a>
+      <nav class="navlinks">
+        <a href="#services">Services</a>
+        <a href="#fonctionnement">Comment ça marche</a>
+        <a href="#territoire">Territoire</a>
+        <a class="btn btn-primary" href="#soumission">Obtenir un prix</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="accueil">
+      <div class="container">
+        <div class="hero-content">
+          <span class="eyebrow">SERVICE AUTOMOBILE MOBILE</span>
+          <h1>Votre garage <span>vient à vous.</span></h1>
+          <p class="lead">Entretien, freins, batterie, diagnostic et petites réparations directement à votre domicile ou à votre travail.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#soumission">Obtenir mon prix</a>
+            <a class="btn btn-secondary" href="#services">Voir les services</a>
+          </div>
+          <div class="trust-row">
+            <span class="trust-chip">✓ Prix avant les travaux</span>
+            <span class="trust-chip">✓ Réservation par texto</span>
+            <span class="trust-chip">✓ Service à domicile</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="services">
+      <div class="container">
+        <div class="section-kicker">Nos services</div>
+        <h2 class="section-title">L’entretien automobile, sans perdre votre journée.</h2>
+        <p class="section-intro">Nous nous déplaçons pour les travaux qui peuvent être effectués efficacement et sécuritairement sur place.</p>
+
+        <div class="grid">
+          <article class="card"><div class="icon">🛞</div><h3>Freins</h3><p>Plaquettes, disques et entretien des freins selon le véhicule.</p></article>
+          <article class="card"><div class="icon">🛢️</div><h3>Entretien</h3><p>Changements d’huile, filtres et entretien périodique.</p></article>
+          <article class="card"><div class="icon">🔋</div><h3>Batterie</h3><p>Test, remplacement de batterie et aide au démarrage.</p></article>
+          <article class="card"><div class="icon">🔎</div><h3>Diagnostic</h3><p>Voyants, problèmes de démarrage et diagnostic de base sur place.</p></article>
+          <article class="card"><div class="icon">⚡</div><h3>Démarrage / charge</h3><p>Alternateurs, démarreurs et certains problèmes électriques accessibles.</p></article>
+          <article class="card"><div class="icon">🚙</div><h3>Inspection avant achat</h3><p>Une vérification mobile avant de conclure l’achat d’un véhicule usagé.</p></article>
+          <article class="card"><div class="icon">🔧</div><h3>Petites réparations</h3><p>Capteurs, bougies et autres réparations selon l’accessibilité.</p></article>
+          <article class="card"><div class="icon">🏢</div><h3>Petites flottes</h3><p>Entretien regroupé pour entrepreneurs et petites entreprises.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="how" id="fonctionnement">
+      <div class="container">
+        <div class="section-kicker">Simple et rapide</div>
+        <h2 class="section-title">Comment ça fonctionne</h2>
+        <div class="steps">
+          <div class="step"><div class="step-num">01</div><h3>Demandez un prix</h3><p>Remplissez le formulaire avec les informations de votre véhicule.</p></div>
+          <div class="step"><div class="step-num">02</div><h3>Recevez la réponse</h3><p>Nous vous répondons principalement par texto avec le prix et les disponibilités.</p></div>
+          <div class="step"><div class="step-num">03</div><h3>Choisissez l’heure</h3><p>Vous confirmez simplement la plage qui vous convient.</p></div>
+          <div class="step"><div class="step-num">04</div><h3>On vient à vous</h3><p>Votre véhicule est entretenu chez vous ou à votre travail.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="territoire">
+      <div class="container split">
+        <div>
+          <div class="section-kicker">Territoire</div>
+          <h2 class="section-title">Service local, déplacements planifiés.</h2>
+          <p class="section-intro">Le territoire peut être ajusté selon la demande et le type de réparation. Des frais de déplacement peuvent s’appliquer hors secteur.</p>
+          <div class="areas">
+            <span class="area">Pointe-aux-Trembles</span>
+            <span class="area">Montréal-Est</span>
+            <span class="area">Repentigny</span>
+            <span class="area">Charlemagne</span>
+            <span class="area">Le Gardeur</span>
+            <span class="area">Secteurs environnants</span>
+          </div>
+        </div>
+        <div class="quote-box">
+          <strong>Pas envie d’appeler? <span>Aucun problème.</span></strong>
+          <p>Envoyez votre demande en ligne. Nous pouvons vous répondre par texto avec le prix et les disponibilités.</p>
+          <div class="mini-banner">Idéal pour les clients qui veulent obtenir une réponse rapidement, sans attente téléphonique.</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="soumission">
+      <div class="container split">
+        <div>
+          <div class="section-kicker">Soumission</div>
+          <h2 class="section-title">Obtenez un prix pour votre véhicule.</h2>
+          <p class="section-intro">Plus les informations sont précises, plus il est facile de vous répondre rapidement.</p>
+          <div class="mini-banner">
+            <strong>À personnaliser avant la mise en ligne :</strong><br>
+            numéro de téléphone, courriel professionnel, lien Facebook et heures d’ouverture.
+          </div>
+        </div>
+
+        <div class="form-wrap">
+          <form id="quoteForm">
+            <div class="field">
+              <label for="name">Nom</label>
+              <input id="name" name="name" required placeholder="Votre nom">
+            </div>
+            <div class="field">
+              <label for="phone">Téléphone / texto</label>
+              <input id="phone" name="phone" required placeholder="514 000-0000">
+            </div>
+            <div class="field">
+              <label for="postal">Code postal</label>
+              <input id="postal" name="postal" required placeholder="H1A 1A1">
+            </div>
+            <div class="field">
+              <label for="year">Année</label>
+              <input id="year" name="year" placeholder="2018">
+            </div>
+            <div class="field">
+              <label for="make">Marque</label>
+              <input id="make" name="make" placeholder="Toyota">
+            </div>
+            <div class="field">
+              <label for="model">Modèle</label>
+              <input id="model" name="model" placeholder="Corolla">
+            </div>
+            <div class="field full">
+              <label for="service">Service demandé</label>
+              <select id="service" name="service">
+                <option>Freins</option>
+                <option>Entretien / changement d’huile</option>
+                <option>Batterie</option>
+                <option>Diagnostic</option>
+                <option>Alternateur / démarreur</option>
+                <option>Inspection avant achat</option>
+                <option>Autre réparation</option>
+              </select>
+            </div>
+            <div class="field full">
+              <label for="details">Décrivez le problème</label>
+              <textarea id="details" name="details" placeholder="Symptômes, voyants, bruits, travaux souhaités, etc."></textarea>
+            </div>
+            <div class="submit">
+              <button class="btn btn-primary" type="submit">Préparer ma demande</button>
+            </div>
+            <p class="notice full">Ce formulaire prépare actuellement un message. Pour recevoir automatiquement les formulaires, il faudra connecter une adresse courriel ou un service de formulaires lors de la mise en ligne.</p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-row">
+      <div>
+        <strong style="color:#fff">MÉCANO <span style="color:var(--orange)">DIRECT</span></strong>
+        <div class="small">Votre garage vient à vous.</div>
+      </div>
+      <div class="small">© <span id="yearNow"></span> Mécano Direct — Tous droits réservés.</div>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById('yearNow').textContent = new Date().getFullYear();
+
+    document.getElementById('quoteForm').addEventListener('submit', function(e){
+      e.preventDefault();
+      const f = new FormData(this);
+      const lines = [
+        'DEMANDE DE SOUMISSION — MÉCANO DIRECT',
+        '',
+        'Nom : ' + (f.get('name') || ''),
+        'Téléphone : ' + (f.get('phone') || ''),
+        'Code postal : ' + (f.get('postal') || ''),
+        'Véhicule : ' + [f.get('year'), f.get('make'), f.get('model')].filter(Boolean).join(' '),
+        'Service : ' + (f.get('service') || ''),
+        '',
+        'Détails :',
+        f.get('details') || ''
+      ];
+      const text = lines.join('\n');
+      navigator.clipboard?.writeText(text);
+      alert("Votre demande est prête et a été copiée dans le presse-papiers. Vous pourrez la coller dans un texto ou Messenger. Pour la version finale du site, on peut connecter ce formulaire directement à votre courriel.");
+    });
+  </script>
+</body>
+</html>
