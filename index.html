@@ -239,14 +239,16 @@
           <div class="section-kicker">Soumission</div>
           <h2 class="section-title">Obtenez un prix pour votre véhicule.</h2>
           <p class="section-intro">Plus les informations sont précises, plus il est facile de vous répondre rapidement.</p>
+
           <div class="mini-banner">
-            <strong>À personnaliser avant la mise en ligne :</strong><br>
-            numéro de téléphone, courriel professionnel, lien Facebook et heures d’ouverture.
+            <strong>Vous préférez écrire?</strong><br>
+            Utilisez le formulaire ci-contre pour recevoir une réponse principalement par texto. Un bouton « Textez-nous » direct peut aussi être ajouté dès que le numéro professionnel est configuré.
           </div>
+
         </div>
 
         <div class="form-wrap">
-          <form id="quoteForm" action="https://formsubmit.co/mecandirect@gmail.com" method="POST">
+          <form id="quoteForm" action="https://formsubmit.co/mecandirect@gmail.com" method="POST" enctype="multipart/form-data">
             <input type="hidden" name="_subject" value="Nouvelle demande de soumission — Mécano Direct">
             <input type="hidden" name="_template" value="table">
             <input type="hidden" name="_url" value="https://mecanodirect-ux.github.io/">
@@ -279,6 +281,18 @@
               <label for="model">Modèle</label>
               <input id="model" name="model" placeholder="Corolla">
             </div>
+            <div class="field">
+              <label for="mileage">Kilométrage</label>
+              <input id="mileage" name="kilometrage" inputmode="numeric" placeholder="145 000 km">
+            </div>
+            <div class="field">
+              <label for="vin">VIN (facultatif)</label>
+              <input id="vin" name="vin" maxlength="17" placeholder="17 caractères">
+            </div>
+            <div class="field full">
+              <label for="address">Adresse où se trouve le véhicule</label>
+              <input id="address" name="adresse_vehicule" required placeholder="Adresse, ville">
+            </div>
             <div class="field full">
               <label for="service">Service demandé</label>
               <select id="service" name="service">
@@ -295,10 +309,19 @@
               <label for="details">Décrivez le problème</label>
               <textarea id="details" name="details" placeholder="Symptômes, voyants, bruits, travaux souhaités, etc."></textarea>
             </div>
-            <div class="submit">
-              <button class="btn btn-primary" type="submit">Préparer ma demande</button>
+            <div class="field full">
+              <label for="availability">Vos disponibilités</label>
+              <input id="availability" name="disponibilites" placeholder="Ex. mardi après 15 h, mercredi matin, etc.">
             </div>
-            <p class="notice full">En envoyant ce formulaire, votre demande sera transmise à Mécano Direct. Lors du tout premier essai, le propriétaire du site devra confirmer l'adresse de réception par courriel.</p>
+            <div class="field full">
+              <label for="photos">Photos du véhicule ou du problème (facultatif)</label>
+              <input id="photos" name="photos" type="file" accept="image/*" multiple>
+              <span class="notice">Vous pouvez joindre des photos du véhicule, du voyant au tableau de bord ou de la pièce concernée.</span>
+            </div>
+            <div class="submit">
+              <button class="btn btn-primary" type="submit">Envoyer ma demande de prix</button>
+            </div>
+            <p class="notice full">Votre demande sera envoyée directement à Mécano Direct par courriel. Plus vous donnez d'informations et de photos, plus il sera facile de vous répondre rapidement.</p>
           </form>
         </div>
       </div>
